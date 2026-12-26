@@ -17,13 +17,13 @@ prix garantis.
 - Nombre d'invités à la cérémonie.
 - Budget de 10 000 € : confirmer ce qu'il inclut et qui le finance.
 - Priorités et style souhaités : à définir.
-- Prestataires déjà réservés, acomptes versés et échéances connues : à préciser.
+- Autres prestataires réservés, acomptes versés et échéances connues : à préciser.
 
 ## Budget prévisionnel
 
 | Poste | Plafond indicatif |
 | --- | ---: |
-| Salle et location | 1 500 € |
+| Salle et location | 2 700 € |
 | Repas et traiteur | 3 500 € |
 | Boissons | 600 € |
 | Photographe | 800 € |
@@ -35,13 +35,15 @@ prix garantis.
 | Alliances | 400 € |
 | Hébergement et divers | 300 € |
 | Réserve pour imprévus | 1 000 € |
-| **Total** | **10 000 €** |
+| **Total prévisionnel ajusté** | **11 200 €** |
 
-Ces plafonds sont à répartir selon les priorités, le lieu et le nombre
-d'invités. Vérifier notamment si les devis comprennent les taxes, le service,
-le matériel, les frais de déplacement et le nettoyage. Garder la réserve pour
-les dépenses imprévues ; si un poste augmente, réduire un autre poste avant de
-s'engager.
+Le prix confirmé de la salle dépasse de **1 200 €** le plafond initial. Avec
+les autres postes inchangés, le budget prévisionnel atteint **11 200 €**, soit
+**1 200 € au-dessus** de l'objectif de 10 000 €. Pour respecter l'objectif,
+réduire d'autres postes de 1 200 € au total ou confirmer une hausse du budget.
+Les autres montants restent des estimations à confirmer par devis. Vérifier
+notamment si les devis comprennent les taxes, le service, le matériel, les
+frais de déplacement et le nettoyage. Garder la réserve pour les imprévus.
 
 L'enveloppe traiteur de **3 500 €** doit couvrir le repas pour 100 personnes
 et, si ses prestations y sont comprises, le vin d'honneur pour 130 personnes.
@@ -52,10 +54,6 @@ sont inclus. L'enveloppe boissons de **600 €** doit couvrir les deux moments.
 Ces montants sont à confirmer par devis et peuvent nécessiter des arbitrages
 sur d'autres postes pour rester dans les 10 000 €.
 
-Vérifier le prix convenu pour La Grange aux Rêves, les prestations incluses,
-l'acompte et les échéances : le plafond de 1 500 € reste indicatif tant que
-le contrat n'a pas été reporté dans le suivi.
-
 ### Suivi des dépenses et des paiements
 
 Ajouter une ligne par dépense dès qu'un devis est accepté ; noter aussi les
@@ -65,12 +63,17 @@ le montant déjà payé.
 
 | Poste / prestataire | Montant engagé | Déjà payé | Reste à payer | Prochaine échéance | Statut |
 | --- | ---: | ---: | ---: | --- | --- |
-| À compléter | — | — | — | — | Devis / réservé / payé |
+| La Grange aux Rêves | 2 700 € | 1 000 € | 1 700 € | À confirmer | Réservé |
+| Autres postes | À compléter | À compléter | À compléter | À confirmer | Devis / réservé / payé |
 
-- **Budget encore disponible** = 10 000 € − total des montants engagés.
-- **Total restant à payer** = total des montants engagés − total déjà payé.
+- **Objectif restant après la salle engagée** : 7 300 € de budget pour les
+  autres postes, réserve comprise.
+- **Solde de la salle à payer** : 1 700 €.
+- **Total restant à payer** = total des montants engagés − total déjà payé ;
+  le montant global exact reste à calculer lorsque les autres devis seront
+  renseignés.
 - Avant toute réservation, vérifier que le nouveau coût total tient dans le
-  budget disponible et que les paiements prévus sont finançables à leurs
+  budget restant et que les paiements prévus sont finançables à leurs
   échéances. Consulter les conditions d'annulation et conserver les contrats.
 - Faire le point chaque mois, puis chaque semaine le dernier mois. Reporter
   les dates de paiement dans un calendrier avec un rappel avant l'échéance.
@@ -91,5 +94,6 @@ prestataires.
 | Semaine du 12 juin 2027 | Reconfirmer les livraisons, désigner une personne de contact, préparer les affaires et les paiements restants. |
 | Après le 19 juin 2027 | Régler les derniers soldes, vérifier les cautions et envoyer les remerciements. |
 
-Pour affiner ce plan, indiquez le **prix de la salle**, les acomptes déjà
-versés, les éventuels devis traiteur et vos **trois priorités**.
+Pour affiner ce plan, indiquez les éventuels devis traiteur, la prochaine
+échéance de la salle et vos **trois priorités** afin d'arbitrer les 1 200 €
+à économiser ou de confirmer une hausse de budget.
