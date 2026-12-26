@@ -324,6 +324,7 @@ h2 { margin: 0; font-size: 20px; }
 .table-row:last-child { border-bottom: 0; }
 .table-row.header { min-height: 44px; color: var(--muted); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
 .table-row:not(.header) { font-size: 12px; }
+.task-detail { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; line-height: 1.4; }
 .row-actions { display: flex; justify-content: flex-end; }
 .icon-action { width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: #9a9d95; }
 .icon-action:hover { background: #f1eee7; color: var(--ink); }
@@ -332,10 +333,11 @@ h2 { margin: 0; font-size: 20px; }
 .status.todo { background: #f1eee7; color: #77796f; }
 
 .budget-summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+.budget-note { margin: -4px 0 16px; color: var(--muted); font-size: 11px; }
 .summary-card { display: flex; flex-direction: column; gap: 8px; min-height: 110px; justify-content: center; padding: 20px; border-radius: 12px; }
 .summary-card span { color: var(--muted); font-size: 11px; }
 .summary-card strong { font-family: "Playfair Display", serif; font-size: 24px; }
-.expense-table .table-row { grid-template-columns: 1.4fr .7fr .7fr .7fr 44px; }
+.expense-table .table-row { grid-template-columns: 1.2fr .65fr .65fr .65fr .65fr 44px; }
 .category-chip { display: inline-flex; align-items: center; gap: 6px; }
 .category-chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--sage); }
 
@@ -439,7 +441,7 @@ h2 { margin: 0; font-size: 20px; }
   .task-table .table-row { grid-template-columns: 32px 1fr 44px; }
   .task-table .table-row > :nth-child(3), .task-table .table-row > :nth-child(4) { display: none; }
   .expense-table .table-row { grid-template-columns: 1fr .7fr 44px; }
-  .expense-table .table-row > :nth-child(3), .expense-table .table-row > :nth-child(4) { display: none; }
+  .expense-table .table-row > :nth-child(2), .expense-table .table-row > :nth-child(4), .expense-table .table-row > :nth-child(5) { display: none; }
   .guest-summary { grid-template-columns: 1fr 1fr 1fr; }
   .guest-table .table-row { grid-template-columns: 1fr .7fr 44px; }
   .guest-table .table-row > :nth-child(3), .guest-table .table-row > :nth-child(4) { display: none; }

@@ -52,7 +52,7 @@
         <div class="wedding-date">
           <span>J-<strong id="daysRemaining">—</strong></span>
           <span class="dot">•</span>
-          <span>12 septembre 2027</span>
+          <span>19 juin 2027</span>
         </div>
         <button class="icon-button" id="notificationButton" aria-label="Notifications">♢<span class="notification-dot"></span></button>
       </header>
@@ -61,7 +61,7 @@
         <section class="view active" id="dashboardView">
           <div class="page-heading">
             <div>
-              <p class="eyebrow">Samedi 12 septembre 2027</p>
+              <p class="eyebrow">Samedi 19 juin 2027</p>
               <h1>Bonjour, Jade &amp; Lucas</h1>
             </div>
             <button class="primary-button" id="quickAddButton"><span>+</span> Ajouter une tâche</button>
@@ -82,7 +82,7 @@
                 <span class="stat-icon gold">€</span>
                 <span class="trend" id="budgetRemainingLabel">0 € restants</span>
               </div>
-              <p>Budget dépensé</p>
+              <p>Budget estimé</p>
               <strong id="budgetStat">0 €</strong>
               <div class="progress-track"><div class="progress-fill gold-fill" id="budgetProgress"></div></div>
             </article>
@@ -121,7 +121,7 @@
                 <div class="donut" id="budgetDonut">
                   <div class="donut-center">
                     <strong id="budgetDonutValue">0 €</strong>
-                    <span>dépensés</span>
+                    <span>estimés</span>
                   </div>
                 </div>
                 <div class="budget-legend" id="budgetLegend"></div>
@@ -170,9 +170,11 @@
           </div>
           <div class="budget-summary-grid">
             <article class="summary-card"><span>Budget total</span><strong id="totalBudget">0 €</strong></article>
-            <article class="summary-card"><span>Dépensé</span><strong id="spentBudget">0 €</strong></article>
+            <article class="summary-card"><span>Estimé</span><strong id="spentBudget">0 €</strong></article>
+            <article class="summary-card"><span>Déjà versé</span><strong id="paidBudget">0 €</strong></article>
             <article class="summary-card"><span>Restant</span><strong id="remainingBudget">0 €</strong></article>
           </div>
+          <p class="budget-note">Estimations provisoires à confirmer par devis ; montants déjà payés renseignés quand ils sont connus.</p>
           <section class="panel table-panel">
             <div class="expense-table" id="expenseTable"></div>
           </section>
