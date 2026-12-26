@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4efe8" />
+    <title>Jade &amp; Lucas — Pilotage du mariage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar" id="sidebar">
+      <button class="brand" data-view="dashboard" aria-label="Retour au tableau de bord">
+        <span class="brand-mark">J<span>&amp;</span>L</span>
+        <span class="brand-name">Jade &amp; Lucas</span>
+      </button>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon" aria-hidden="true">⌂</span>
+          <span>Vue d'ensemble</span>
+        </button>
+        <button class="nav-item" data-view="tasks">
+          <span class="nav-icon" aria-hidden="true">✓</span>
+          <span>Tâches</span>
+          <span class="nav-count" id="taskNavCount">0</span>
+        </button>
+        <button class="nav-item" data-view="budget">
+          <span class="nav-icon" aria-hidden="true">€</span>
+          <span>Budget</span>
+        </button>
+        <button class="nav-item" data-view="guests">
+          <span class="nav-icon" aria-hidden="true">♙</span>
+          <span>Invités</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="couple-avatar">JL</div>
+        <div>
+          <strong>Jade &amp; Lucas</strong>
+          <span>Les futurs mariés</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Ouvrir le menu">☰</button>
+        <div class="wedding-date">
+          <span>J-<strong id="daysRemaining">—</strong></span>
+          <span class="dot">•</span>
+          <span>12 septembre 2027</span>
+        </div>
+        <button class="icon-button" id="notificationButton" aria-label="Notifications">♢<span class="notification-dot"></span></button>
+      </header>
+
+      <div class="content">
+        <section class="view active" id="dashboardView">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Samedi 12 septembre 2027</p>
+              <h1>Bonjour, Jade &amp; Lucas</h1>
+            </div>
+            <button class="primary-button" id="quickAddButton"><span>+</span> Ajouter une tâche</button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-head">
+                <span class="stat-icon sage">✓</span>
+                <span class="trend positive" id="taskTrend">0%</span>
+              </div>
+              <p>Tâches terminées</p>
+              <strong id="taskStat">0 / 0</strong>
+              <div class="progress-track"><div class="progress-fill sage-fill" id="taskProgress"></div></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-head">
+                <span class="stat-icon gold">€</span>
+                <span class="trend" id="budgetRemainingLabel">0 € restants</span>
+              </div>
+              <p>Budget dépensé</p>
+              <strong id="budgetStat">0 €</strong>
+              <div class="progress-track"><div class="progress-fill gold-fill" id="budgetProgress"></div></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-head">
+                <span class="stat-icon rose">♙</span>
+                <span class="trend positive" id="guestConfirmedLabel">0 confirmés</span>
+              </div>
+              <p>Invités confirmés</p>
+              <strong id="guestStat">0 / 0</strong>
+              <div class="progress-track"><div class="progress-fill rose-fill" id="guestProgress"></div></div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel tasks-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="panel-kicker">À venir</p>
+                  <h2>Prochaines tâches</h2>
+                </div>
+                <button class="text-button" data-view="tasks">Tout voir →</button>
+              </div>
+              <div class="task-list" id="upcomingTasks"></div>
+            </section>
+
+            <section class="panel budget-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="panel-kicker">Budget global</p>
+                  <h2>Répartition</h2>
+                </div>
+                <button class="text-button" data-view="budget">Détails →</button>
+              </div>
+              <div class="budget-chart-wrap">
+                <div class="donut" id="budgetDonut">
+                  <div class="donut-center">
+                    <strong id="budgetDonutValue">0 €</strong>
+                    <span>dépensés</span>
+                  </div>
+                </div>
+                <div class="budget-legend" id="budgetLegend"></div>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel timeline-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="panel-kicker">Préparation</p>
+                <h2>Chronologie du projet</h2>
+              </div>
+            </div>
+            <div class="timeline" id="timeline"></div>
+          </section>
+        </section>
+
+        <section class="view" id="tasksView">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Organisation</p>
+              <h1>Tâches</h1>
+            </div>
+            <button class="primary-button" id="addTaskButton"><span>+</span> Nouvelle tâche</button>
+          </div>
+          <div class="toolbar">
+            <div class="segmented" id="taskFilters">
+              <button class="active" data-filter="all">Toutes</button>
+              <button data-filter="todo">À faire</button>
+              <button data-filter="done">Terminées</button>
+            </div>
+          </div>
+          <section class="panel table-panel">
+            <div class="task-table" id="taskTable"></div>
+          </section>
+        </section>
+
+        <section class="view" id="budgetView">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Finances</p>
+              <h1>Budget</h1>
+            </div>
+            <button class="primary-button" id="addExpenseButton"><span>+</span> Ajouter une dépense</button>
+          </div>
+          <div class="budget-summary-grid">
+            <article class="summary-card"><span>Budget total</span><strong id="totalBudget">0 €</strong></article>
+            <article class="summary-card"><span>Dépensé</span><strong id="spentBudget">0 €</strong></article>
+            <article class="summary-card"><span>Restant</span><strong id="remainingBudget">0 €</strong></article>
+          </div>
+          <section class="panel table-panel">
+            <div class="expense-table" id="expenseTable"></div>
+          </section>
+        </section>
+
+        <section class="view" id="guestsView">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Liste des invités</p>
+              <h1>Invités</h1>
+            </div>
+            <button class="primary-button" id="addGuestButton"><span>+</span> Ajouter un invité</button>
+          </div>
+          <div class="guest-summary">
+            <article><span class="guest-dot confirmed"></span><strong id="confirmedGuests">0</strong><p>Confirmés</p></article>
+            <article><span class="guest-dot pending"></span><strong id="pendingGuests">0</strong><p>En attente</p></article>
+            <article><span class="guest-dot declined"></span><strong id="declinedGuests">0</strong><p>Déclinés</p></article>
+          </div>
+          <section class="panel table-panel">
+            <div class="guest-table" id="guestTable"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+
+    <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-heading">
+          <h2 id="modalTitle">Ajouter</h2>
+          <button class="modal-close" id="modalClose" aria-label="Fermer">×</button>
+        </div>
+        <form id="modalForm"></form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
