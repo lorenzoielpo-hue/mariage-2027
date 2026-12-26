@@ -7,13 +7,14 @@ prix garantis.
 ## Votre mariage
 
 - Date : **19 juin 2027**.
-- Lieu souhaité : **La Grange aux Rêves, Pas-de-Calais**.
-- Invités prévus : **100**.
+- Lieu réservé : **La Grange aux Rêves, Pas-de-Calais**.
+- Invités au repas : **100**.
+- Invités au vin d'honneur : **130**.
 
 ## À préciser ensemble
 
-- Commune et adresse exactes du lieu, disponibilité et statut de la réservation.
-- Nombre d'invités au repas et, si différent, à la cérémonie.
+- Commune et adresse exactes du lieu.
+- Nombre d'invités à la cérémonie.
 - Budget de 10 000 € : confirmer ce qu'il inclut et qui le finance.
 - Priorités et style souhaités : à définir.
 - Prestataires déjà réservés, acomptes versés et échéances connues : à préciser.
@@ -42,11 +43,18 @@ le matériel, les frais de déplacement et le nettoyage. Garder la réserve pour
 les dépenses imprévues ; si un poste augmente, réduire un autre poste avant de
 s'engager.
 
-Pour 100 invités, le budget global représente **100 € par invité**, toutes
-dépenses comprises. Si les 100 personnes sont au repas, l'enveloppe traiteur
-correspond à **35 € par personne**, hors boissons : faire confirmer par devis
-ce qu'elle couvre. Vérifier également le prix de La Grange aux Rêves et ce qui
-est inclus avant de retenir le plafond indicatif de 1 500 € pour la salle.
+L'enveloppe traiteur de **3 500 €** doit couvrir le repas pour 100 personnes
+et, si ses prestations y sont comprises, le vin d'honneur pour 130 personnes.
+Cela représente au maximum **35 € par convive au repas** avant de déduire
+le coût éventuel du vin d'honneur, hors boissons. Demander un devis distinct
+pour chaque prestation et vérifier si les boissons, le service et le matériel
+sont inclus. L'enveloppe boissons de **600 €** doit couvrir les deux moments.
+Ces montants sont à confirmer par devis et peuvent nécessiter des arbitrages
+sur d'autres postes pour rester dans les 10 000 €.
+
+Vérifier le prix convenu pour La Grange aux Rêves, les prestations incluses,
+l'acompte et les échéances : le plafond de 1 500 € reste indicatif tant que
+le contrat n'a pas été reporté dans le suivi.
 
 ### Suivi des dépenses et des paiements
 
@@ -76,12 +84,12 @@ prestataires.
 
 | Quand | Actions prioritaires |
 | --- | --- |
-| Dès maintenant | Confirmer la disponibilité et le coût de La Grange aux Rêves, puis le traiteur pour 100 invités. Vérifier les contrats avant toute réservation ; contacter la mairie et réserver les prestataires prioritaires. |
+| Dès maintenant | Relever le coût et les échéances de la salle réservée. Demander des devis pour le repas de 100 personnes et le vin d'honneur de 130 personnes ; vérifier les contrats avant toute réservation, contacter la mairie et réserver les prestataires prioritaires. |
 | D'ici le 19 février 2027 | Finaliser la liste d'invités, envoyer les invitations avec une date de réponse, choisir les tenues et prévoir les alliances. Préparer le dossier administratif selon les indications de la mairie. |
-| Du 19 mars au 19 avril 2027 | Suivre les réponses, préciser le menu et les besoins matériels, organiser transport et décoration. Vérifier les échéances et le budget. |
+| Du 19 mars au 19 avril 2027 | Suivre séparément les réponses au repas et au vin d'honneur, préciser les prestations et les besoins matériels, organiser transport et décoration. Vérifier les échéances et le budget. |
 | Vers le 19 mai 2027 | Confirmer les effectifs et horaires avec les prestataires, finaliser le déroulé et le plan de table. Vérifier les documents et les soldes à régler. |
 | Semaine du 12 juin 2027 | Reconfirmer les livraisons, désigner une personne de contact, préparer les affaires et les paiements restants. |
 | Après le 19 juin 2027 | Régler les derniers soldes, vérifier les cautions et envoyer les remerciements. |
 
-Pour affiner ce plan, indiquez si le lieu est déjà réservé, combien de
-personnes seront au repas et quelles sont vos **trois priorités**.
+Pour affiner ce plan, indiquez le **prix de la salle**, les acomptes déjà
+versés, les éventuels devis traiteur et vos **trois priorités**.
