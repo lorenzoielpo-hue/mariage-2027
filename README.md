@@ -2,13 +2,18 @@
 
 Objectif : organiser le mariage sans dépasser **10 000 €**, sous réserve des
 choix et des devis. Les montants ci-dessous sont une base de travail, pas des
-prix garantis. Le planning est à ajuster dès que la date est connue.
+prix garantis.
+
+## Votre mariage
+
+- Date : **19 juin 2027**.
+- Lieu souhaité : **La Grange aux Rêves, Pas-de-Calais**.
+- Invités prévus : **100**.
 
 ## À préciser ensemble
 
-- Date du mariage (ou période souhaitée) : à définir.
-- Ville ou région : à définir.
-- Nombre d'invités au repas et, si différent, à la cérémonie : à définir.
+- Commune et adresse exactes du lieu, disponibilité et statut de la réservation.
+- Nombre d'invités au repas et, si différent, à la cérémonie.
 - Budget de 10 000 € : confirmer ce qu'il inclut et qui le finance.
 - Priorités et style souhaités : à définir.
 - Prestataires déjà réservés, acomptes versés et échéances connues : à préciser.
@@ -37,6 +42,12 @@ le matériel, les frais de déplacement et le nettoyage. Garder la réserve pour
 les dépenses imprévues ; si un poste augmente, réduire un autre poste avant de
 s'engager.
 
+Pour 100 invités, le budget global représente **100 € par invité**, toutes
+dépenses comprises. Si les 100 personnes sont au repas, l'enveloppe traiteur
+correspond à **35 € par personne**, hors boissons : faire confirmer par devis
+ce qu'elle couvre. Vérifier également le prix de La Grange aux Rêves et ce qui
+est inclus avant de retenir le plafond indicatif de 1 500 € pour la salle.
+
 ### Suivi des dépenses et des paiements
 
 Ajouter une ligne par dépense dès qu'un devis est accepté ; noter aussi les
@@ -58,20 +69,19 @@ le montant déjà payé.
 
 ## Rétroplanning
 
-Les délais sont indicatifs et comptés avant le jour J. Si une étape est déjà
-échue, la traiter dès que possible ; confirmer les délais administratifs auprès
-de la mairie et les disponibilités auprès des prestataires.
+Au 26 décembre 2026, le mariage est dans moins de six mois : traiter les
+réservations et démarches non encore effectuées en priorité. Les dates
+ci-dessous sont des repères, à adapter aux délais de la mairie et des
+prestataires.
 
 | Quand | Actions prioritaires |
 | --- | --- |
-| Dès maintenant / 12 mois ou plus | Fixer la date ou une période, la région, les priorités, le budget et une première liste d'invités. Comparer les salles et les devis de traiteur. |
-| 9 à 12 mois | Réserver la salle et le traiteur après vérification des contrats. Contacter la mairie pour connaître la procédure et les délais ; réserver les autres prestataires prioritaires. |
-| 6 à 9 mois | Choisir les tenues, le photographe et la musique selon les priorités. Prévenir les invités et organiser les hébergements si nécessaire. |
-| 4 à 6 mois | Envoyer les invitations avec une date de réponse. Préparer le dossier administratif selon les indications de la mairie et prévoir les alliances. |
-| 2 à 3 mois | Suivre les réponses, préciser le menu et les besoins matériels, organiser transport et décoration. Vérifier les échéances et le budget. |
-| 1 mois | Confirmer les effectifs et horaires avec les prestataires, finaliser le déroulé et le plan de table. Vérifier les documents et les soldes à régler. |
-| Dernière semaine | Reconfirmer les livraisons, désigner une personne de contact, préparer les affaires et les paiements restants. |
-| Après le mariage | Régler les derniers soldes, vérifier les cautions et envoyer les remerciements. |
+| Dès maintenant | Confirmer la disponibilité et le coût de La Grange aux Rêves, puis le traiteur pour 100 invités. Vérifier les contrats avant toute réservation ; contacter la mairie et réserver les prestataires prioritaires. |
+| D'ici le 19 février 2027 | Finaliser la liste d'invités, envoyer les invitations avec une date de réponse, choisir les tenues et prévoir les alliances. Préparer le dossier administratif selon les indications de la mairie. |
+| Du 19 mars au 19 avril 2027 | Suivre les réponses, préciser le menu et les besoins matériels, organiser transport et décoration. Vérifier les échéances et le budget. |
+| Vers le 19 mai 2027 | Confirmer les effectifs et horaires avec les prestataires, finaliser le déroulé et le plan de table. Vérifier les documents et les soldes à régler. |
+| Semaine du 12 juin 2027 | Reconfirmer les livraisons, désigner une personne de contact, préparer les affaires et les paiements restants. |
+| Après le 19 juin 2027 | Régler les derniers soldes, vérifier les cautions et envoyer les remerciements. |
 
-Pour personnaliser ce plan, indiquez d'abord la **date ou période**, la
-**région**, le **nombre d'invités** et vos **trois priorités**.
+Pour affiner ce plan, indiquez si le lieu est déjà réservé, combien de
+personnes seront au repas et quelles sont vos **trois priorités**.
