@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mariage — 19 Juin 2027 | Dashboard</title>
+  <!-- Google Fonts : Inter & Playfair Display pour une touche élégante -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js pour le graphique de répartition du budget -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            olive: {
+              50: '#f5f7f2',
+              100: '#e7ece0',
+              200: '#cfd9c2',
+              500: '#6b7f52',
+              600: '#556640',
+              700: '#425032',
+              800: '#354029',
+            },
+            terracotta: {
+              50: '#fcf4f0',
+              100: '#f8e4db',
+              200: '#efc7b6',
+              400: '#d97d5b',
+              500: '#c86442',
+              600: '#b04e30',
+            },
+            cream: {
+              50: '#fdfbf7',
+              100: '#f7f2e8',
+              200: '#ede4d3',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-cream-50 text-stone-800 font-sans antialiased min-h-screen">
+
+  <!-- Conteneur principal -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
+
+    <!-- 1. EN-TÊTE & COMPTE À REBOURS -->
+    <header class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-olive-700 via-olive-600 to-olive-800 text-cream-50 p-6 sm:p-10 shadow-xl">
+      <!-- Motifs décoratifs subtils -->
+      <div class="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-terracotta-500/20 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-20 -left-16 w-64 h-64 rounded-full bg-cream-100/10 blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm text-xs sm:text-sm font-medium text-cream-100 border border-white/15">
+            <span>🌿</span>
+            <span>Tableau de bord • Organisation</span>
+          </div>
+          <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight">
+            Mariage — 19 Juin 2027
+          </h1>
+          <p class="text-cream-100/90 text-sm sm:text-base flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>La Grange Aux Rêves</span>
+            <span class="text-terracotta-200">•</span>
+            <span>Thème Italien</span>
+            <span class="text-terracotta-200">•</span>
+            <span>Pihen-lès-Guînes</span>
+          </p>
+        </div>
+
+        <!-- Compte à rebours -->
+        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5">
+          <p class="text-xs uppercase tracking-wider text-cream-100/80 mb-3 text-center font-semibold">
+            Compte à rebours jusqu'au Jour J (14h00)
+          </p>
+          <div class="grid grid-cols-4 gap-2 sm:gap-4 text-center" id="countdown">
+            <div class="bg-black/15 rounded-xl px-2.5 py-2 sm:px-4 sm:py-3 min-w-[60px]">
+              <div id="cd-days" class="text-xl sm:text-3xl font-bold tabular-nums">--</div>
+              <div class="text-[10px] sm:text-xs text-cream-100/80 uppercase">Jours</div>
+            </div>
+            <div class="bg-black/15 rounded-xl px-2.5 py-2 sm:px-4 sm:py-3 min-w-[60px]">
+              <div id="cd-hours" class="text-xl sm:text-3xl font-bold tabular-nums">--</div>
+              <div class="text-[10px] sm:text-xs text-cream-100/80 uppercase">Heures</div>
+            </div>
+            <div class="bg-black/15 rounded-xl px-2.5 py-2 sm:px-4 sm:py-3 min-w-[60px]">
+              <div id="cd-minutes" class="text-xl sm:text-3xl font-bold tabular-nums">--</div>
+              <div class="text-[10px] sm:text-xs text-cream-100/80 uppercase">Min</div>
+            </div>
+            <div class="bg-black/15 rounded-xl px-2.5 py-2 sm:px-4 sm:py-3 min-w-[60px]">
+              <div id="cd-seconds" class="text-xl sm:text-3xl font-bold tabular-nums">--</div>
+              <div class="text-[10px] sm:text-xs text-cream-100/80 uppercase">Sec</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. CARTES KPI -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      <!-- KPI 1 : Budget cible -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-cream-200 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-sm font-medium text-stone-500">Budget cible</span>
+          <span class="w-9 h-9 rounded-xl bg-olive-50 text-olive-600 flex items-center justify-center text-lg">🎯</span>
+        </div>
+        <div class="text-2xl sm:text-3xl font-bold text-stone-800">10 000 €</div>
+        <p class="text-xs text-stone-500 mt-2">Enveloppe globale fixée</p>
+      </div>
+
+      <!-- KPI 2 : Budget engagé / réel -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-cream-200 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-sm font-medium text-stone-500">Budget engagé / réel</span>
+          <span class="w-9 h-9 rounded-xl bg-terracotta-50 text-terracotta-500 flex items-center justify-center text-lg">💶</span>
+        </div>
+        <div id="kpi-spent" class="text-2xl sm:text-3xl font-bold text-stone-800">0 €</div>
+        <p id="kpi-estimated-sub" class="text-xs text-stone-500 mt-2">Estimé total : 0 €</p>
+      </div>
+
+      <!-- KPI 3 : Reste disponible -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-cream-200 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-sm font-medium text-stone-500">Reste disponible</span>
+          <span id="kpi-remaining-icon" class="w-9 h-9 rounded-xl bg-olive-50 text-olive-600 flex items-center justify-center text-lg">✨</span>
+        </div>
+        <div id="kpi-remaining" class="text-2xl sm:text-3xl font-bold text-olive-700">10 000 €</div>
+        <div class="mt-3">
+          <div class="w-full h-2.5 bg-cream-100 rounded-full overflow-hidden">
+            <div id="kpi-budget-bar" class="h-full bg-olive-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p id="kpi-budget-alert" class="text-xs text-stone-500 mt-1.5">0 % de l'enveloppe utilisée</p>
+        </div>
+      </div>
+
+      <!-- KPI 4 : Progression des tâches -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-cream-200 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-sm font-medium text-stone-500">Progression des tâches</span>
+          <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg">✅</span>
+        </div>
+        <div id="kpi-tasks" class="text-2xl sm:text-3xl font-bold text-stone-800">0 / 0</div>
+        <div class="mt-3">
+          <div class="w-full h-2.5 bg-cream-100 rounded-full overflow-hidden">
+            <div id="kpi-tasks-bar" class="h-full bg-terracotta-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p id="kpi-tasks-sub" class="text-xs text-stone-500 mt-1.5">0 % terminées</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GRAPHIQUE & RÉPARTITION PAR POSTE -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Graphique Chart.js -->
+      <div class="lg:col-span-5 bg-white rounded-2xl p-6 shadow-sm border border-cream-200 flex flex-col">
+        <h2 class="font-serif text-xl font-bold text-stone-800 mb-1">Répartition du budget</h2>
+        <p class="text-xs text-stone-500 mb-4">Cible par poste de dépense (10 000 €)</p>
+        <div class="relative flex-1 min-h-[260px] flex items-center justify-center">
+          <canvas id="budgetChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Barres détaillées par poste -->
+      <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-cream-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <div>
+            <h2 class="font-serif text-xl font-bold text-stone-800">Suivi par poste de dépense</h2>
+            <p class="text-xs text-stone-500">Comparez vos dépenses réelles/engagées à la cible de chaque catégorie</p>
+          </div>
+        </div>
+        <div id="category-bars" class="space-y-4">
+          <!-- Généré dynamiquement par JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MINI KANBAN / LISTE INTERACTIVE DES TÂCHES -->
+    <section class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-cream-200 space-y-6">
+      <!-- En-tête de section & actions -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-stone-800">Planification & Budget détaillé</h2>
+          <p class="text-sm text-stone-500">Toutes les modifications sont sauvegardées automatiquement dans votre navigateur.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-export" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium bg-olive-50 text-olive-700 hover:bg-olive-100 border border-olive-200 transition cursor-pointer">
+            <span>📥</span>
+            <span>Exporter JSON</span>
+          </button>
+          <button id="btn-reset" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium bg-stone-50 text-stone-600 hover:bg-terracotta-50 hover:text-terracotta-600 border border-stone-200 transition cursor-pointer">
+            <span>↺</span>
+            <span>Réinitialiser</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filtres (Statut + Poste) -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-cream-200">
+        <!-- Onglets Statut -->
+        <div class="flex flex-wrap gap-2" id="status-filters">
+          <button data-status="all" class="status-tab px-4 py-2 rounded-xl text-sm font-medium transition cursor-pointer bg-olive-600 text-white shadow-sm">Toutes</button>
+          <button data-status="todo" class="status-tab px-4 py-2 rounded-xl text-sm font-medium transition cursor-pointer bg-cream-100 text-stone-700 hover:bg-cream-200">À faire</button>
+          <button data-status="inprogress" class="status-tab px-4 py-2 rounded-xl text-sm font-medium transition cursor-pointer bg-cream-100 text-stone-700 hover:bg-cream-200">En cours</button>
+          <button data-status="done" class="status-tab px-4 py-2 rounded-xl text-sm font-medium transition cursor-pointer bg-cream-100 text-stone-700 hover:bg-cream-200">Terminées</button>
+        </div>
+
+        <!-- Filtre par Poste -->
+        <div class="flex items-center gap-2">
+          <label for="category-filter" class="text-xs font-medium text-stone-500 whitespace-nowrap">Poste :</label>
+          <select id="category-filter" class="px-3 py-2 rounded-xl text-sm bg-cream-50 border border-cream-200 text-stone-700 focus:outline-none focus:ring-2 focus:ring-olive-500">
+            <option value="all">Tous les postes</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Formulaire d'ajout rapide d'une tâche -->
+      <form id="add-task-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 bg-cream-50 p-4 rounded-2xl border border-cream-200">
+        <div class="lg:col-span-4">
+          <input type="text" id="new-title" required placeholder="Nouvelle tâche (ex: Réserver pizza truck...)" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white border border-cream-200 focus:outline-none focus:ring-2 focus:ring-olive-500" />
+        </div>
+        <div class="lg:col-span-3">
+          <select id="new-category" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white border border-cream-200 focus:outline-none focus:ring-2 focus:ring-olive-500">
+            <!-- Options injectées par JS -->
+          </select>
+        </div>
+        <div class="lg:col-span-2">
+          <input type="text" id="new-period" placeholder="Période (ex: Avril 2027)" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white border border-cream-200 focus:outline-none focus:ring-2 focus:ring-olive-500" />
+        </div>
+        <div class="lg:col-span-1">
+          <input type="number" id="new-estimated" min="0" step="10" placeholder="Est. €" class="w-full px-3 py-2.5 rounded-xl text-sm bg-white border border-cream-200 focus:outline-none focus:ring-2 focus:ring-olive-500" />
+        </div>
+        <div class="lg:col-span-2">
+          <button type="submit" class="w-full h-full px-4 py-2.5 rounded-xl text-sm font-semibold bg-terracotta-500 hover:bg-terracotta-600 text-white shadow-sm transition cursor-pointer">
+            + Ajouter
+          </button>
+        </div>
+      </form>
+
+      <!-- Tableau / Liste des tâches -->
+      <div class="overflow-x-auto -mx-5 sm:mx-0">
+        <table class="w-full min-w-[780px] text-left border-collapse">
+          <thead>
+            <tr class="text-xs uppercase tracking-wider text-stone-500 border-b border-cream-200">
+              <th class="py-3 px-4 w-10">OK</th>
+              <th class="py-3 px-4">Tâche & Période</th>
+              <th class="py-3 px-4">Poste de dépense</th>
+              <th class="py-3 px-4 w-36">Statut</th>
+              <th class="py-3 px-4 w-32 text-right">Estimé (€)</th>
+              <th class="py-3 px-4 w-32 text-right">Réel (€)</th>
+              <th class="py-3 px-4 w-12 text-center"></th>
+            </tr>
+          </thead>
+          <tbody id="tasks-tbody" class="divide-y divide-cream-100 text-sm">
+            <!-- Lignes générées par JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div id="empty-state" class="hidden text-center py-10 text-stone-400">
+        Aucune tâche ne correspond à vos filtres.
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-stone-400 pt-2 pb-6">
+      Fait avec amour pour le 19 Juin 2027 • La Grange Aux Rêves (Pihen-lès-Guînes) 🌿🍋
+    </footer>
+  </div>
+
+  <!-- Boîte de confirmation / Notification personnalisée (remplace alert/confirm) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-stone-800 text-white text-sm shadow-lg transition-all duration-300"></div>
+
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4">
+      <h3 class="font-serif text-xl font-bold text-stone-800">Réinitialiser les données ?</h3>
+      <p class="text-sm text-stone-600">Toutes vos modifications locales seront remplacées par la liste initiale du mariage.</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="modal-cancel" class="px-4 py-2 rounded-xl text-sm font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer">Annuler</button>
+        <button id="modal-confirm" class="px-4 py-2 rounded-xl text-sm font-semibold bg-terracotta-500 text-white hover:bg-terracotta-600 cursor-pointer">Oui, réinitialiser</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION & DONNÉES INITIALES
+    // =========================================================================
+    const STORAGE_KEY = 'mariage_2027_dashboard_v1';
+    const TARGET_BUDGET = 10000;
+    const WEDDING_DATE = new Date('2027-06-19T14:00:00');
+
+    // Catégories avec budget cible et palette de couleurs italiennes douces
+    const CATEGORIES = [
+      { id: 'traiteur', name: 'Traiteur & Boissons', target: 4200, color: '#c86442', badgeClass: 'bg-terracotta-50 text-terracotta-600 border-terracotta-200' },
+      { id: 'lieu', name: 'Lieu & Déco', target: 2600, color: '#6b7f52', badgeClass: 'bg-olive-50 text-olive-700 border-olive-200' },
+      { id: 'prestataires', name: 'Prestataires', target: 1500, color: '#d4a359', badgeClass: 'bg-amber-50 text-amber-700 border-amber-200' },
+      { id: 'tenues', name: 'Tenues & Alliances', target: 1100, color: '#8f6f5b', badgeClass: 'bg-stone-100 text-stone-700 border-stone-200' },
+      { id: 'invites', name: 'Invités & Logistique', target: 550, color: '#5c8a8a', badgeClass: 'bg-teal-50 text-teal-700 border-teal-200' },
+      { id: 'mairie', name: 'Mairie & Cérémonie', target: 50, color: '#a3899a', badgeClass: 'bg-purple-50 text-purple-700 border-purple-200' },
+    ];
+
+    // Liste complète des tâches pré-remplies
+    const DEFAULT_TASKS = [
+      // Déjà Terminées
+      { id: 1, title: 'Lieu : La Grange Aux Rêves', period: 'Validé', category: 'lieu', status: 'done', estimated: 1500, actual: 1500 },
+      { id: 2, title: 'DJ (Animation & sono)', period: 'Validé', category: 'prestataires', status: 'done', estimated: 700, actual: 700 },
+      { id: 3, title: 'Charlemagne Boissons (Autingues)', period: 'Validé', category: 'traiteur', status: 'done', estimated: 1000, actual: 1000 },
+      { id: 4, title: 'Invitations / Faire-part', period: 'Validé', category: 'invites', status: 'done', estimated: 100, actual: 100 },
+      { id: 5, title: 'Décoratrice', period: 'Validé', category: 'lieu', status: 'done', estimated: 800, actual: 800 },
+
+      // Janvier – Février 2027
+      { id: 6, title: 'Traiteur italien / Food truck (VH + Repas + Dessert)', period: 'Janv–Fév 2027', category: 'traiteur', status: 'todo', estimated: 2900, actual: 0 },
+      { id: 7, title: 'Photographe', period: 'Janv–Fév 2027', category: 'prestataires', status: 'todo', estimated: 600, actual: 0 },
+      { id: 8, title: 'Coiffure & Maquillage', period: 'Janv–Fév 2027', category: 'prestataires', status: 'todo', estimated: 200, actual: 0 },
+      { id: 9, title: 'Fleurs (olivier, citrons, bouquet)', period: 'Janv–Fév 2027', category: 'lieu', status: 'todo', estimated: 300, actual: 0 },
+      { id: 10, title: 'Tenues mariés (robe, costume, retouches)', period: 'Janv–Fév 2027', category: 'tenues', status: 'todo', estimated: 750, actual: 0 },
+      { id: 11, title: 'Dossier mairie & cérémonie', period: 'Janv–Fév 2027', category: 'mairie', status: 'todo', estimated: 50, actual: 0 },
+      { id: 12, title: 'Repérage hébergements (Pihen / Autingues)', period: 'Janv–Fév 2027', category: 'invites', status: 'todo', estimated: 0, actual: 0 },
+
+      // Mars 2027
+      { id: 13, title: 'Alliances sobres & gravure', period: 'Mars 2027', category: 'tenues', status: 'todo', estimated: 300, actual: 0 },
+      { id: 14, title: 'Affinage quantités Charlemagne Boissons', period: 'Mars 2027', category: 'traiteur', status: 'todo', estimated: 0, actual: 0 },
+      { id: 15, title: 'Point d\'étape décoratrice', period: 'Mars 2027', category: 'lieu', status: 'todo', estimated: 0, actual: 0 },
+      { id: 16, title: 'Relance RSVPs invités', period: 'Mars 2027', category: 'invites', status: 'todo', estimated: 0, actual: 0 },
+
+      // Avril 2027
+      { id: 17, title: 'Clôture liste invités & régimes spéciaux', period: 'Avril 2027', category: 'invites', status: 'todo', estimated: 0, actual: 0 },
+      { id: 18, title: 'Plan de table thème Italie', period: 'Avril 2027', category: 'invites', status: 'todo', estimated: 0, actual: 0 },
+      { id: 19, title: 'Retour de noces (brunch / restes)', period: 'Avril 2027', category: 'traiteur', status: 'todo', estimated: 300, actual: 0 },
+      { id: 20, title: 'Cadeaux invités DIY', period: 'Avril 2027', category: 'invites', status: 'todo', estimated: 120, actual: 0 },
+      { id: 21, title: 'Cérémonie : vœux, textes et musiques', period: 'Avril 2027', category: 'mairie', status: 'todo', estimated: 0, actual: 0 },
+
+      // Mai 2027
+      { id: 22, title: 'Essayages finaux & accessoires', period: 'Mai 2027', category: 'tenues', status: 'todo', estimated: 50, actual: 0 },
+      { id: 23, title: 'Papeterie jour J (menus, marque-places)', period: 'Mai 2027', category: 'invites', status: 'todo', estimated: 80, actual: 0 },
+      { id: 24, title: 'Réunions techniques (DJ, Grange, Traiteur)', period: 'Mai 2027', category: 'prestataires', status: 'todo', estimated: 0, actual: 0 },
+      { id: 25, title: 'Urne, livre d\'or, kit toilettes & imprévus', period: 'Mai 2027', category: 'invites', status: 'todo', estimated: 250, actual: 0 },
+
+      // Juin 2027
+      { id: 26, title: 'Confirmation finale & livraison (J-4 à J-2)', period: 'Juin 2027', category: 'invites', status: 'todo', estimated: 0, actual: 0 },
+    ];
+
+    // État applicatif
+    let tasks = loadTasks();
+    let activeStatusFilter = 'all';
+    let activeCategoryFilter = 'all';
+    let budgetChartInstance = null;
+
+    // =========================================================================
+    // UTILITAIRES
+    // =========================================================================
+    function loadTasks() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {
+        console.error('Erreur lecture localStorage:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_TASKS));
+    }
+
+    function saveTasks() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+      } catch (e) {
+        console.error('Erreur sauvegarde localStorage:', e);
+      }
+    }
+
+    function formatEur(val) {
+      return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(val || 0);
+    }
+
+    function getCategory(id) {
+      return CATEGORIES.find(c => c.id === id) || CATEGORIES[0];
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    // =========================================================================
+    // COMPTE À REBOURS
+    // =========================================================================
+    function updateCountdown() {
+      const now = new Date();
+      const diff = WEDDING_DATE - now;
+
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '0';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-minutes').textContent = '00';
+        document.getElementById('cd-seconds').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = days;
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    // =========================================================================
+    // RENDU DES KPI & BARRES PAR POSTE
+    // =========================================================================
+    function renderKPIs() {
+      const totalEstimated = tasks.reduce((sum, t) => sum + (Number(t.estimated) || 0), 0);
+      // Budget engagé/réel = somme du réel saisi (>0), sinon on affiche le réel pur
+      const totalActual = tasks.reduce((sum, t) => sum + (Number(t.actual) || 0), 0);
+      const remaining = TARGET_BUDGET - totalActual;
+      const pctBudget = Math.min(100, Math.round((totalActual / TARGET_BUDGET) * 100));
+
+      document.getElementById('kpi-spent').textContent = formatEur(totalActual);
+      document.getElementById('kpi-estimated-sub').textContent = `Estimé total : ${formatEur(totalEstimated)}`;
+
+      const remEl = document.getElementById('kpi-remaining');
+      const remIcon = document.getElementById('kpi-remaining-icon');
+      const budgetBar = document.getElementById('kpi-budget-bar');
+      const budgetAlert = document.getElementById('kpi-budget-alert');
+
+      remEl.textContent = formatEur(remaining);
+      budgetBar.style.width = `${pctBudget}%`;
+
+      if (remaining < 0) {
+        remEl.className = 'text-2xl sm:text-3xl font-bold text-terracotta-600';
+        remIcon.className = 'w-9 h-9 rounded-xl bg-terracotta-50 text-terracotta-600 flex items-center justify-center text-lg';
+        remIcon.textContent = '⚠️';
+        budgetBar.className = 'h-full bg-terracotta-500 rounded-full transition-all duration-500';
+        budgetAlert.textContent = `Dépassement de ${formatEur(Math.abs(remaining))}`;
+        budgetAlert.className = 'text-xs text-terracotta-600 font-medium mt-1.5';
+      } else {
+        remEl.className = 'text-2xl sm:text-3xl font-bold text-olive-700';
+        remIcon.className = 'w-9 h-9 rounded-xl bg-olive-50 text-olive-600 flex items-center justify-center text-lg';
+        remIcon.textContent = '✨';
+        budgetBar.className = 'h-full bg-olive-500 rounded-full transition-all duration-500';
+        budgetAlert.textContent = `${pctBudget} % de l'enveloppe utilisée`;
+        budgetAlert.className = 'text-xs text-stone-500 mt-1.5';
+      }
+
+      const doneCount = tasks.filter(t => t.status === 'done').length;
+      const totalCount = tasks.length;
+      const pctTasks = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+
+      document.getElementById('kpi-tasks').textContent = `${doneCount} / ${totalCount}`;
+      document.getElementById('kpi-tasks-bar').style.width = `${pctTasks}%`;
+      document.getElementById('kpi-tasks-sub').textContent = `${pctTasks} % terminées`;
+    }
+
+    function renderCategoryBars() {
+      const container = document.getElementById('category-bars');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const catTasks = tasks.filter(t => t.category === cat.id);
+        const actualSum = catTasks.reduce((s, t) => s + (Number(t.actual) || 0), 0);
+        const estSum = catTasks.reduce((s, t) => s + (Number(t.estimated) || 0), 0);
+        const pct = cat.target > 0 ? Math.min(100, Math.round((actualSum / cat.target) * 100)) : 0;
+        const isOver = actualSum > cat.target;
+
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-sm">
+              <div class="flex items-center gap-2 font-medium text-stone-700">
+                <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${cat.color}"></span>
+                <span>${cat.name}</span>
+              </div>
+              <div class="text-xs sm:text-sm tabular-nums">
+                <span class="font-semibold ${isOver ? 'text-terracotta-600' : 'text-stone-800'}">${formatEur(actualSum)}</span>
+                <span class="text-stone-400"> / ${formatEur(cat.target)}</span>
+                <span class="hidden sm:inline text-[11px] text-stone-400 ml-1">(est. ${formatEur(estSum)})</span>
+              </div>
+            </div>
+            <div class="w-full h-2.5 bg-cream-100 rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500" style="width: ${pct}%; background-color: ${isOver ? '#b04e30' : cat.color}"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderChart() {
+      const ctx = document.getElementById('budgetChart').getContext('2d');
+      if (budgetChartInstance) {
+        budgetChartInstance.destroy();
+      }
+      budgetChartInstance = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: CATEGORIES.map(c => c.name),
+          datasets: [{
+            data: CATEGORIES.map(c => c.target),
+            backgroundColor: CATEGORIES.map(c => c.color),
+            borderWidth: 2,
+            borderColor: '#ffffff',
+            hoverOffset: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '64%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                usePointStyle: true,
+                pointStyle: 'circle',
+                padding: 14,
+                font: { family: 'Inter', size: 11 }
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: (context) => {
+                  const val = context.raw || 0;
+                  const pct = Math.round((val / TARGET_BUDGET) * 100);
+                  return ` ${context.label} : ${formatEur(val)} (${pct}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // RENDU DU TABLEAU DES TÂCHES
+    // =========================================================================
+    function renderTasks() {
+      const tbody = document.getElementById('tasks-tbody');
+      const emptyState = document.getElementById('empty-state');
+
+      const filtered = tasks.filter(t => {
+        const matchStatus = activeStatusFilter === 'all' || t.status === activeStatusFilter;
+        const matchCat = activeCategoryFilter === 'all' || t.category === activeCategoryFilter;
+        return matchStatus && matchCat;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      tbody.innerHTML = filtered.map(task => {
+        const cat = getCategory(task.category);
+        const isDone = task.status === 'done';
+
+        return `
+          <tr class="hover:bg-cream-50/70 transition ${isDone ? 'bg-olive-50/25' : ''}">
+            <td class="py-3 px-4">
+              <input type="checkbox" ${isDone ? 'checked' : ''}
+                onchange="toggleTaskDone(${task.id}, this.checked)"
+                class="w-4 h-4 rounded text-olive-600 accent-olive-600 cursor-pointer" />
+            </td>
+            <td class="py-3 px-4">
+              <div class="font-medium ${isDone ? 'line-through text-stone-400' : 'text-stone-800'}">${escapeHtml(task.title)}</div>
+              <div class="text-xs text-stone-400 mt-0.5">${escapeHtml(task.period || 'À planifier')}</div>
+            </td>
+            <td class="py-3 px-4">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border ${cat.badgeClass}">
+                ${cat.name}
+              </span>
+            </td>
+            <td class="py-3 px-4">
+              <select onchange="updateTaskField(${task.id}, 'status', this.value)"
+                class="w-full px-2.5 py-1.5 rounded-lg text-xs font-medium border border-cream-200 bg-white focus:outline-none focus:ring-2 focus:ring-olive-500 cursor-pointer">
+                <option value="todo" ${task.status === 'todo' ? 'selected' : ''}>À faire</option>
+                <option value="inprogress" ${task.status === 'inprogress' ? 'selected' : ''}>En cours</option>
+                <option value="done" ${task.status === 'done' ? 'selected' : ''}>Terminée</option>
+              </select>
+            </td>
+            <td class="py-3 px-4 text-right">
+              <input type="number" min="0" step="10" value="${task.estimated}"
+                onchange="updateTaskField(${task.id}, 'estimated', Number(this.value) || 0)"
+                class="w-24 text-right px-2 py-1.5 rounded-lg text-xs font-medium tabular-nums border border-cream-200 bg-white focus:outline-none focus:ring-2 focus:ring-olive-500" />
+            </td>
+            <td class="py-3 px-4 text-right">
+              <input type="number" min="0" step="10" value="${task.actual}"
+                onchange="updateTaskField(${task.id}, 'actual', Number(this.value) || 0)"
+                class="w-24 text-right px-2 py-1.5 rounded-lg text-xs font-semibold tabular-nums border border-cream-200 bg-white focus:outline-none focus:ring-2 focus:ring-terracotta-400" />
+            </td>
+            <td class="py-3 px-4 text-center">
+              <button onclick="deleteTask(${task.id})" title="Supprimer la tâche"
+                class="text-stone-300 hover:text-terracotta-500 transition text-base cursor-pointer px-1">
+                ✕
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
+
+    function refreshAll() {
+      saveTasks();
+      renderKPIs();
+      renderCategoryBars();
+      renderTasks();
+    }
+
+    // =========================================================================
+    // ACTIONS UTILISATEUR
+    // =========================================================================
+    window.toggleTaskDone = function(id, checked) {
+      const task = tasks.find(t => t.id === id);
+      if (!task) return;
+      task.status = checked ? 'done' : 'todo';
+      refreshAll();
+    };
+
+    window.updateTaskField = function(id, field, value) {
+      const task = tasks.find(t => t.id === id);
+      if (!task) return;
+      task[field] = value;
+      refreshAll();
+    };
+
+    window.deleteTask = function(id) {
+      tasks = tasks.filter(t => t.id !== id);
+      refreshAll();
+      showToast('Tâche supprimée.');
+    };
+
+    // Initialisation des selects de catégories
+    function initCategorySelects() {
+      const filterSelect = document.getElementById('category-filter');
+      const newCatSelect = document.getElementById('new-category');
+
+      CATEGORIES.forEach(cat => {
+        const opt1 = document.createElement('option');
+        opt1.value = cat.id;
+        opt1.textContent = cat.name;
+        filterSelect.appendChild(opt1);
+
+        const opt2 = document.createElement('option');
+        opt2.value = cat.id;
+        opt2.textContent = cat.name;
+        newCatSelect.appendChild(opt2);
+      });
+    }
+
+    // Écouteurs d'événements
+    document.addEventListener('DOMContentLoaded', () => {
+      initCategorySelects();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      renderChart();
+      refreshAll();
+
+      // Filtres par statut
+      document.querySelectorAll('.status-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeStatusFilter = btn.dataset.status;
+          document.querySelectorAll('.status-tab').forEach(b => {
+            b.className = 'status-tab px-4 py-2 rounded-xl text-sm font-medium transition cursor-pointer bg-cream-100 text-stone-700 hover:bg-cream-200';
+          });
+          btn.className = 'status-tab px-4 py-2 rounded-xl text-sm font-medium transition cursor-pointer bg-olive-600 text-white shadow-sm';
+          renderTasks();
+        });
+      });
+
+      // Filtre par catégorie
+      document.getElementById('category-filter').addEventListener('change', (e) => {
+        activeCategoryFilter = e.target.value;
+        renderTasks();
+      });
+
+      // Ajout d'une nouvelle tâche
+      document.getElementById('add-task-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('new-title').value.trim();
+        if (!title) return;
+        const category = document.getElementById('new-category').value;
+        const period = document.getElementById('new-period').value.trim() || 'À planifier';
+        const estimated = Number(document.getElementById('new-estimated').value) || 0;
+
+        const nextId = tasks.length > 0 ? Math.max(...tasks.map(t => t.id)) + 1 : 1;
+        tasks.unshift({
+          id: nextId,
+          title,
+          period,
+          category,
+          status: 'todo',
+          estimated,
+          actual: 0
+        });
+
+        e.target.reset();
+        refreshAll();
+        showToast('Nouvelle tâche ajoutée !');
+      });
+
+      // Export JSON
+      document.getElementById('btn-export').addEventListener('click', () => {
+        const dataStr = JSON.stringify({ weddingDate: '2027-06-19', targetBudget: TARGET_BUDGET, tasks }, null, 2);
+        const blob = new Blob([dataStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'mariage-2027-sauvegarde.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Sauvegarde JSON téléchargée !');
+      });
+
+      // Modal de réinitialisation
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+      document.getElementById('modal-cancel').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      document.getElementById('modal-confirm').addEventListener('click', () => {
+        tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
+        refreshAll();
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        showToast('Données réinitialisées.');
+      });
+    });
+  </script>
+</body>
+</html>
